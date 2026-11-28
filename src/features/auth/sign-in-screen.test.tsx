@@ -38,7 +38,7 @@ function renderSignIn(url = SIGN_IN_PATH) {
 async function fillAndSubmit(identifier = 'ada', password = 'secret') {
   await userEvent.type(
     screen.getByRole('textbox', {
-      name: startingWith(i18n.t('auth.fields.identifier')),
+      name: startingWith(i18n.t('auth.fields.email')),
     }),
     identifier,
   )
@@ -60,7 +60,7 @@ test('asks for both fields before calling Clerk', async () => {
 
   expect(
     screen.getByRole('textbox', {
-      name: startingWith(i18n.t('auth.fields.identifier')),
+      name: startingWith(i18n.t('auth.fields.email')),
     }),
   ).toHaveAccessibleDescription(i18n.t('auth.errors.required'))
   expect(signIn.password).not.toHaveBeenCalled()
@@ -154,7 +154,7 @@ test('starts a Google sign-in that returns to the callback page', async () => {
   renderSignIn(`${SIGN_IN_PATH}?redirect_url=%2Fsettings`)
 
   await userEvent.click(
-    screen.getByRole('button', { name: i18n.t('auth.continueWithGoogle') }),
+    screen.getByRole('button', { name: i18n.t('auth.signIn.google') }),
   )
 
   expect(signIn.sso).toHaveBeenCalledWith({
@@ -167,7 +167,7 @@ test('starts a Google sign-in that returns to the callback page', async () => {
 test('allows retrying Google sign-in after returning with browser Back', async () => {
   renderSignIn()
   const button = screen.getByRole('button', {
-    name: i18n.t('auth.continueWithGoogle'),
+    name: i18n.t('auth.signIn.google'),
   })
 
   await userEvent.click(button)

@@ -1384,12 +1384,13 @@
     "or": "hoặc",
     "continueWithGoogle": "Tiếp tục với Google",
     "signIn": {
-      "title": "Đăng nhập vào Choco",
-      "description": "Chào mừng bạn trở lại. Hãy đăng nhập để tiếp tục.",
+      "title": "Đăng nhập vào tài khoản",
+      "description": "Nhập email của bạn bên dưới để đăng nhập.",
       "submit": "Đăng nhập",
       "forgotPassword": "Quên mật khẩu?",
       "noAccount": "Bạn chưa có tài khoản?",
-      "signUp": "Đăng ký"
+      "signUp": "Đăng ký",
+      "google": "Đăng nhập bằng Google"
     },
     "verify": {
       "emailTitle": "Xác minh địa chỉ email",

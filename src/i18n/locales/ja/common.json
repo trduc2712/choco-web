@@ -1384,12 +1384,13 @@
     "or": "または",
     "continueWithGoogle": "Google で続ける",
     "signIn": {
-      "title": "Choco にサインイン",
-      "description": "おかえりなさい。サインインして続けましょう。",
+      "title": "アカウントにログイン",
+      "description": "メールアドレスを入力してログインしてください。",
       "submit": "サインイン",
       "forgotPassword": "パスワードをお忘れですか？",
       "noAccount": "アカウントをお持ちでないですか？",
-      "signUp": "新規登録"
+      "signUp": "新規登録",
+      "google": "Google でログイン"
     },
     "verify": {
       "emailTitle": "メールアドレスを確認",

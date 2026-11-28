@@ -1384,12 +1384,13 @@
     "or": "or",
     "continueWithGoogle": "Continue with Google",
     "signIn": {
-      "title": "Sign in to Choco",
-      "description": "Welcome back. Sign in to continue.",
-      "submit": "Sign in",
-      "forgotPassword": "Forgot password?",
+      "title": "Login to your account",
+      "description": "Enter your email below to login to your account",
+      "submit": "Login",
+      "forgotPassword": "Forgot your password?",
       "noAccount": "Don't have an account?",
-      "signUp": "Sign up"
+      "signUp": "Sign up",
+      "google": "Login with Google"
     },
     "verify": {
       "emailTitle": "Verify your email address",
