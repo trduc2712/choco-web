@@ -47,10 +47,6 @@ export function HomeSkeleton() {
           <div className="slot">{t('homeSkeleton.footer')}</div>
         </aside>
       </div>
-
-      <nav className="bottom-nav">
-        <div className="slot full">{t('homeSkeleton.bottomNav')}</div>
-      </nav>
     </div>
   )
 }

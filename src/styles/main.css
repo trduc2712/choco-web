@@ -342,10 +342,6 @@ body:has(.home-skeleton) {
     border-bottom: 1px solid var(--border);
   }
 
-  .bottom-nav {
-    display: none;
-  }
-
   .slot {
     display: flex;
     align-items: center;
@@ -369,10 +365,6 @@ body:has(.home-skeleton) {
 
   .grow {
     flex: 1;
-  }
-
-  .full {
-    height: 100%;
   }
 
   @media (max-width: 1279px) {
@@ -409,23 +401,32 @@ body:has(.home-skeleton) {
       grid-template-columns: minmax(0, 1fr);
     }
 
+    /* On a phone the left column becomes the bottom bar: four navigation
+       items and the account share the width in fifths. */
     .left {
+      position: fixed;
+      z-index: 10;
+      inset: auto 0 0;
+      flex-direction: row;
+      align-items: center;
+      gap: 0;
+      height: 56px;
+      padding: 0;
+      background: var(--background);
+      border-top: 1px solid var(--border);
+    }
+
+    .left > button {
+      margin-inline: calc(10% - 20px);
+    }
+
+    .logo {
       display: none;
     }
 
     .center {
       border: 0;
       padding-bottom: 56px;
-    }
-
-    .bottom-nav {
-      display: block;
-      position: fixed;
-      inset: auto 0 0 0;
-      height: 56px;
-      padding: 8px;
-      background: var(--background);
-      border-top: 1px solid var(--border);
     }
   }
 }

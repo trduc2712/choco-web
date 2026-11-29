@@ -120,9 +120,12 @@ export function HomeAccount() {
             />
           }
         >
-          <Avatar>
+          {/* In the bottom bar it sits closer to the size of the icons. */}
+          <Avatar className="max-md:size-6">
             <AvatarImage src={avatarUrl} alt="" />
-            <AvatarFallback>{initials}</AvatarFallback>
+            <AvatarFallback className="max-md:text-[10px]">
+              {initials}
+            </AvatarFallback>
           </Avatar>
           <span className="flex min-w-0 flex-1 flex-col max-xl:hidden">
             <span className="truncate text-sm font-bold">{name}</span>
