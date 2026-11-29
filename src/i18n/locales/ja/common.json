@@ -41,13 +41,23 @@
     "markReadError": "通知を既読にできませんでした。",
     "markAllError": "すべての通知を既読にできませんでした。"
   },
-  "layout": {
-    "home": "ホーム",
-    "primaryNav": "メインナビゲーション",
+  "homeSkeleton": {
+    "logo": "ロゴ",
+    "navigation": "ナビゲーション",
+    "accountShort": "私",
+    "account": "アカウント",
+    "tabs": "タブ",
+    "composer": "投稿欄",
+    "post": "投稿",
+    "search": "検索",
     "suggestions": "おすすめユーザー",
     "recentMessages": "最近のメッセージ",
-    "terms": "利用規約",
-    "privacy": "プライバシー"
+    "footer": "フッターリンク",
+    "bottomNav": "下部ナビゲーション"
+  },
+  "layout": {
+    "home": "ホーム",
+    "primaryNav": "メインナビゲーション"
   },
   "pageNavigation": {
     "title": "{{page}} · Choco",

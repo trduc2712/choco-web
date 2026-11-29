@@ -41,13 +41,23 @@
     "markReadError": "Không thể đánh dấu thông báo đã đọc.",
     "markAllError": "Không thể đánh dấu tất cả thông báo đã đọc."
   },
-  "layout": {
-    "home": "Trang chủ",
-    "primaryNav": "Điều hướng chính",
+  "homeSkeleton": {
+    "logo": "Logo",
+    "navigation": "Điều hướng",
+    "accountShort": "TK",
+    "account": "Tài khoản",
+    "tabs": "Tab",
+    "composer": "Ô soạn bài",
+    "post": "Bài viết",
+    "search": "Tìm kiếm",
     "suggestions": "Gợi ý theo dõi",
     "recentMessages": "Tin nhắn gần đây",
-    "terms": "Điều khoản",
-    "privacy": "Quyền riêng tư"
+    "footer": "Link chân trang",
+    "bottomNav": "Điều hướng dưới"
+  },
+  "layout": {
+    "home": "Trang chủ",
+    "primaryNav": "Điều hướng chính"
   },
   "pageNavigation": {
     "title": "{{page}} · Choco",

@@ -41,13 +41,23 @@
     "markReadError": "Couldn't mark the notification as read.",
     "markAllError": "Couldn't mark all notifications as read."
   },
-  "layout": {
-    "home": "Home",
-    "primaryNav": "Main navigation",
+  "homeSkeleton": {
+    "logo": "Logo",
+    "navigation": "Navigation",
+    "accountShort": "Me",
+    "account": "Account",
+    "tabs": "Tabs",
+    "composer": "Composer",
+    "post": "Post",
+    "search": "Search",
     "suggestions": "Who to follow",
     "recentMessages": "Recent messages",
-    "terms": "Terms",
-    "privacy": "Privacy"
+    "footer": "Footer links",
+    "bottomNav": "Bottom navigation"
+  },
+  "layout": {
+    "home": "Home",
+    "primaryNav": "Main navigation"
   },
   "pageNavigation": {
     "title": "{{page}} · Choco",

@@ -24,7 +24,7 @@ export function HomePage() {
   return <HomeTimeline key={user?.id} author={author} />
 }
 
-// The Feed and Following tabs live in the app layout and set the tab in the URL.
+// The Feed and Following tabs live in the app header and set the tab in the URL.
 function HomeTimeline({ author }: { author: PostAuthor }) {
   const { t } = useTranslation()
   const publishedPosts = usePublishedPosts()
@@ -38,7 +38,7 @@ function HomeTimeline({ author }: { author: PostAuthor }) {
 
   return (
     <div>
-      <h1 className="visually-hidden">{t('home.timeline')}</h1>
+      <h1>{t('home.timeline')}</h1>
       {tab === 'feed' ? (
         <>
           <PostComposer
