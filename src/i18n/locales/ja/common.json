@@ -43,7 +43,11 @@
   },
   "layout": {
     "home": "ホーム",
-    "primaryNav": "メインナビゲーション"
+    "primaryNav": "メインナビゲーション",
+    "suggestions": "おすすめユーザー",
+    "recentMessages": "最近のメッセージ",
+    "terms": "利用規約",
+    "privacy": "プライバシー"
   },
   "pageNavigation": {
     "title": "{{page}} · Choco",

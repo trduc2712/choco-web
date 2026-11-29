@@ -49,7 +49,8 @@ body {
 }
 
 /* Full-bleed screens drop the browser's default body margin. */
-body:has(.auth-screen) {
+body:has(.auth-screen),
+body:has(.home-layout) {
   margin: 0;
 }
 

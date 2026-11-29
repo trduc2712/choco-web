@@ -43,7 +43,11 @@
   },
   "layout": {
     "home": "Trang chủ",
-    "primaryNav": "Điều hướng chính"
+    "primaryNav": "Điều hướng chính",
+    "suggestions": "Gợi ý theo dõi",
+    "recentMessages": "Tin nhắn gần đây",
+    "terms": "Điều khoản",
+    "privacy": "Quyền riêng tư"
   },
   "pageNavigation": {
     "title": "{{page}} · Choco",

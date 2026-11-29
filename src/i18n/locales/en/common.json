@@ -43,7 +43,11 @@
   },
   "layout": {
     "home": "Home",
-    "primaryNav": "Main navigation"
+    "primaryNav": "Main navigation",
+    "suggestions": "Who to follow",
+    "recentMessages": "Recent messages",
+    "terms": "Terms",
+    "privacy": "Privacy"
   },
   "pageNavigation": {
     "title": "{{page}} · Choco",
