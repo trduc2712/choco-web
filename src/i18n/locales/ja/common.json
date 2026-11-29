@@ -42,10 +42,6 @@
     "markAllError": "すべての通知を既読にできませんでした。"
   },
   "homeSkeleton": {
-    "logo": "ロゴ",
-    "navigation": "ナビゲーション",
-    "accountShort": "私",
-    "account": "アカウント",
     "tabs": "タブ",
     "composer": "投稿欄",
     "post": "投稿",
