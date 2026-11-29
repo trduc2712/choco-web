@@ -9,6 +9,7 @@ import {
   MY_FEEDBACK_PATH,
   POST_COMPOSER_PATH,
   POST_DETAIL_PATH,
+  PRIVACY_PATH,
   RESET_PASSWORD_PATH,
   SIGN_IN_PATH,
   SIGN_IN_VERIFY_PATH,
@@ -16,6 +17,7 @@ import {
   SIGN_UP_PATH,
   SIGN_UP_VERIFY_PATH,
   SSO_CALLBACK_PATH,
+  TERMS_PATH,
 } from '@/constants/routes'
 import { ADMIN_PERMISSIONS, ADMIN_SCREENS } from '@/features/admin'
 import { GuestOnly } from '@/features/auth/guest-only'
@@ -25,7 +27,6 @@ import { isMessagingEnabled } from '@/features/messages'
 import { AppLayout } from '@/layouts/app-layout'
 import { RootLayout } from '@/layouts/root-layout'
 import { BlockedUsersPageFallback } from '@/pages/blocked-users-page/blocked-users-page-fallback'
-import { HomeOrLandingPage } from '@/pages/home-page/home-or-landing-page'
 import { HomePageFallback } from '@/pages/home-page/home-page-fallback'
 import { MessagesPageFallback } from '@/pages/messages-page/messages-page-fallback'
 import { MyFeedbackPageFallback } from '@/pages/my-feedback-page/my-feedback-page-fallback'
@@ -119,6 +120,10 @@ const ResetPasswordPage = lazyPage(() =>
     (module) => module.ResetPasswordPage,
   ),
 )
+const HomePage = lazyPage(
+  () => import('@/pages/home-page/home-page').then((module) => module.HomePage),
+  <HomePageFallback />,
+)
 const SignInPage = lazyPage(() =>
   import('@/pages/sign-in-page/sign-in-page').then(
     (module) => module.SignInPage,
@@ -142,6 +147,14 @@ const SignUpPage = lazyPage(() =>
 const SignUpVerifyPage = lazyPage(() =>
   import('@/pages/sign-up-verify-page/sign-up-verify-page').then(
     (module) => module.SignUpVerifyPage,
+  ),
+)
+const TermsPage = lazyPage(() =>
+  import('@/pages/terms-page/terms-page').then((module) => module.TermsPage),
+)
+const PrivacyPage = lazyPage(() =>
+  import('@/pages/privacy-page/privacy-page').then(
+    (module) => module.PrivacyPage,
   ),
 )
 const SsoCallbackPage = lazyPage(() =>
@@ -181,8 +194,9 @@ const routes: RouteObject[] = [
           },
           {
             // Home shows one skeleton from the session check to the first feed page.
-            // A signed-out visitor gets the landing page instead.
-            children: [{ index: true, element: <HomeOrLandingPage /> }],
+            // A signed-out visitor is sent to sign in.
+            element: <RequireAuth loading={<HomePageFallback />} />,
+            children: [{ index: true, element: <HomePage /> }],
           },
           // Each signed-in page waits for the session in its own shape.
           {
@@ -297,6 +311,9 @@ const routes: RouteObject[] = [
         children: [{ path, element: page }],
       })),
       { path: SSO_CALLBACK_PATH, element: <SsoCallbackPage /> },
+      // Public to everyone, signed in or not.
+      { path: TERMS_PATH, element: <TermsPage /> },
+      { path: PRIVACY_PATH, element: <PrivacyPage /> },
       ...(import.meta.env.DEV
         ? [
             {

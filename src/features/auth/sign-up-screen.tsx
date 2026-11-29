@@ -6,21 +6,34 @@ import { useTranslation } from 'react-i18next'
 import { Link as RouterLink } from 'react-router'
 import { z } from 'zod'
 
-import { Form, FormField, FormSubmit } from '@/components/form/form'
-import { Input } from '@/components/input/input'
-import { PasswordInput } from '@/components/password-input/password-input'
+import { Button } from '@/components/ui/button'
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldSeparator,
+} from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
 import { SIGN_IN_PATH, SSO_CALLBACK_PATH } from '@/constants/routes'
 
-import { AuthCard } from './auth-card'
+import { AuthLayout } from './auth-layout'
 import { ClerkCaptcha } from './clerk-captcha'
 import { applyClerkError } from './clerk-errors'
-import { GoogleButton } from './google-button'
 import { withRedirect } from './redirect'
 import { useContinueSignUp } from './use-continue-sign-up'
 import { useRedirectPath } from './use-redirect-path'
 import { useSsoRedirectState } from './use-sso-redirect-state'
 
-type Values = { email: string; username: string; password: string }
+type Values = {
+  email: string
+  username: string
+  password: string
+  confirmPassword: string
+}
+
+const MIN_PASSWORD_LENGTH = 8
 
 export function SignUpScreen() {
   const { t } = useTranslation()
@@ -31,20 +44,35 @@ export function SignUpScreen() {
   const [isRedirecting, setIsRedirecting] = useSsoRedirectState()
   const schema = useMemo(
     () =>
-      z.object({
-        email: z
-          .string()
-          .trim()
-          .pipe(z.email(t('auth.validation.email'))),
-        username: z.string().trim().min(1, t('auth.errors.required')),
-        password: z.string().min(1, t('auth.errors.required')),
-      }),
+      z
+        .object({
+          email: z
+            .string()
+            .trim()
+            .pipe(z.email(t('auth.validation.email'))),
+          username: z.string().trim().min(1, t('auth.errors.required')),
+          password: z
+            .string()
+            .min(MIN_PASSWORD_LENGTH, t('auth.signUp.passwordHint')),
+          confirmPassword: z.string().min(1, t('auth.errors.required')),
+        })
+        .refine((values) => values.password === values.confirmPassword, {
+          path: ['confirmPassword'],
+          message: t('auth.validation.passwordMismatch'),
+        }),
     [t],
   )
   const form = useForm<Values>({
     resolver: zodResolver(schema),
-    defaultValues: { email: '', username: '', password: '' },
+    defaultValues: {
+      email: '',
+      username: '',
+      password: '',
+      confirmPassword: '',
+    },
   })
+
+  const { errors, isSubmitting } = form.formState
 
   function showError(clerkError: unknown) {
     setError(
@@ -99,67 +127,137 @@ export function SignUpScreen() {
   }
 
   return (
-    <AuthCard
+    <AuthLayout
       title={t('auth.signUp.title')}
       description={t('auth.signUp.description')}
       error={error}
-      footer={
-        <>
-          {t('auth.signUp.hasAccount')}{' '}
-          <RouterLink to={withRedirect(SIGN_IN_PATH, redirectPath)}>
-            {t('auth.signUp.signIn')}
-          </RouterLink>
-        </>
-      }
     >
-      <GoogleButton
-        isLoading={isRedirecting}
-        onClick={() => void continueWithGoogle()}
-      />
-      <p>{t('auth.or')}</p>
-      <Form form={form} onSubmit={submit}>
-        <FormField<Values, 'email'>
-          name="email"
-          render={({ field, error: fieldError }) => (
+      <form noValidate onSubmit={form.handleSubmit(submit)}>
+        <FieldGroup>
+          <Field>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={isSubmitting || isRedirecting}
+              aria-busy={isRedirecting || undefined}
+              onClick={() => void continueWithGoogle()}
+            >
+              {t('auth.signUp.google')}
+            </Button>
+          </Field>
+          <FieldSeparator className="*:data-[slot=field-separator-content]:bg-card">
+            {t('auth.separator')}
+          </FieldSeparator>
+          <Field>
+            <FieldLabel htmlFor="username">
+              {t('auth.fields.username')}
+            </FieldLabel>
             <Input
-              {...field}
-              label={t('auth.fields.email')}
-              type="email"
-              autoComplete="email"
-              error={fieldError}
-              required
-            />
-          )}
-        />
-        <FormField<Values, 'username'>
-          name="username"
-          render={({ field, error: fieldError }) => (
-            <Input
-              {...field}
-              label={t('auth.fields.username')}
+              id="username"
               autoComplete="username"
               autoCapitalize="none"
               spellCheck={false}
-              error={fieldError}
               required
+              {...form.register('username')}
+              aria-invalid={!!errors.username}
+              aria-describedby={errors.username ? 'username-error' : undefined}
             />
-          )}
-        />
-        <FormField<Values, 'password'>
-          name="password"
-          render={({ field, error: fieldError }) => (
-            <PasswordInput
-              {...field}
-              label={t('auth.fields.password')}
-              autoComplete="new-password"
-              error={fieldError}
+            {errors.username && (
+              <FieldError id="username-error">
+                {errors.username.message}
+              </FieldError>
+            )}
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="email">{t('auth.fields.email')}</FieldLabel>
+            <Input
+              id="email"
+              type="email"
+              placeholder={t('auth.placeholders.email')}
+              autoComplete="email"
+              autoCapitalize="none"
+              spellCheck={false}
               required
+              {...form.register('email')}
+              aria-invalid={!!errors.email}
+              aria-describedby={errors.email ? 'email-error' : undefined}
             />
-          )}
-        />
-        <ClerkCaptcha />
-        <FormSubmit>{t('auth.signUp.submit')}</FormSubmit>
-      </Form>
-    </AuthCard>
+            {errors.email && (
+              <FieldError id="email-error">{errors.email.message}</FieldError>
+            )}
+          </Field>
+          <Field>
+            <Field className="grid grid-cols-2 gap-4">
+              <Field>
+                <FieldLabel htmlFor="password">
+                  {t('auth.fields.password')}
+                </FieldLabel>
+                <Input
+                  id="password"
+                  type="password"
+                  placeholder={t('auth.placeholders.newPassword')}
+                  autoComplete="new-password"
+                  required
+                  {...form.register('password')}
+                  aria-invalid={!!errors.password}
+                  aria-describedby={
+                    errors.password ? 'password-error' : 'password-hint'
+                  }
+                />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="confirm-password">
+                  {t('auth.fields.confirmPassword')}
+                </FieldLabel>
+                <Input
+                  id="confirm-password"
+                  type="password"
+                  placeholder={t('auth.placeholders.confirmPassword')}
+                  autoComplete="new-password"
+                  required
+                  {...form.register('confirmPassword')}
+                  aria-invalid={!!errors.confirmPassword}
+                  aria-describedby={
+                    errors.confirmPassword
+                      ? 'confirm-password-error'
+                      : undefined
+                  }
+                />
+              </Field>
+            </Field>
+            {errors.password ? (
+              <FieldError id="password-error">
+                {errors.password.message}
+              </FieldError>
+            ) : (
+              <FieldDescription id="password-hint">
+                {t('auth.signUp.passwordHint')}
+              </FieldDescription>
+            )}
+            {errors.confirmPassword && (
+              <FieldError id="confirm-password-error">
+                {errors.confirmPassword.message}
+              </FieldError>
+            )}
+          </Field>
+          <ClerkCaptcha />
+          <Field>
+            <Button
+              type="submit"
+              disabled={isSubmitting || isRedirecting}
+              aria-busy={isSubmitting || undefined}
+            >
+              {t('auth.signUp.submit')}
+            </Button>
+            <FieldDescription className="text-center">
+              {t('auth.signUp.hasAccount')}{' '}
+              <RouterLink to={withRedirect(SIGN_IN_PATH, redirectPath)}>
+                {t('auth.signUp.signIn')}
+              </RouterLink>
+            </FieldDescription>
+          </Field>
+        </FieldGroup>
+      </form>
+    </AuthLayout>
   )
 }

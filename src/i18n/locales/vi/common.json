@@ -1201,12 +1201,6 @@
     "postsHidden": "Bạn đã chặn @{{username}} nên bài viết của họ bị ẩn.",
     "actionBlocked": "Bạn không thể thực hiện thao tác này vì có lệnh chặn giữa hai tài khoản."
   },
-  "landing": {
-    "brand": "Choco",
-    "tagline": "Chỉ là một mạng xã hội, không hơn không kém.",
-    "signUp": "Đăng ký",
-    "signIn": "Đăng nhập"
-  },
   "notFound": {
     "title": "Không tìm thấy trang",
     "description": "Trang bạn đang tìm không tồn tại hoặc đã được chuyển đi.",
@@ -1374,18 +1368,20 @@
       "username": "Tên người dùng",
       "password": "Mật khẩu",
       "newPassword": "Mật khẩu mới",
-      "code": "Mã xác minh"
+      "code": "Mã xác minh",
+      "confirmPassword": "Xác nhận mật khẩu"
     },
     "validation": {
       "required": "Vui lòng điền mục {{field}}.",
       "email": "Nhập địa chỉ email hợp lệ.",
-      "code": "Nhập mã gồm 6 chữ số."
+      "code": "Nhập mã gồm 6 chữ số.",
+      "passwordMismatch": "Mật khẩu không khớp."
     },
     "or": "hoặc",
     "continueWithGoogle": "Tiếp tục với Google",
     "signIn": {
-      "title": "Đăng nhập vào tài khoản",
-      "description": "Nhập email của bạn bên dưới để đăng nhập.",
+      "title": "Chào mừng bạn trở lại",
+      "description": "Đăng nhập bằng tài khoản Google của bạn",
       "submit": "Đăng nhập",
       "forgotPassword": "Quên mật khẩu?",
       "noAccount": "Bạn chưa có tài khoản?",
@@ -1420,10 +1416,12 @@
     },
     "signUp": {
       "title": "Tạo tài khoản",
-      "description": "Tham gia Choco chỉ trong vài giây.",
+      "description": "Nhập email bên dưới để tạo tài khoản",
       "submit": "Tạo tài khoản",
       "hasAccount": "Bạn đã có tài khoản?",
-      "signIn": "Đăng nhập"
+      "signIn": "Đăng nhập",
+      "google": "Đăng ký bằng Google",
+      "passwordHint": "Mật khẩu phải có ít nhất 8 ký tự."
     },
     "continueSignUp": {
       "title": "Hoàn tất đăng ký",
@@ -1467,6 +1465,14 @@
       "accountLocked": "Tài khoản này đang bị khóa. Vui lòng thử lại sau.",
       "secondFactorUnsupported": "Tài khoản này yêu cầu một bước đăng nhập mà Choco chưa hỗ trợ.",
       "alreadySignedIn": "Bạn đã đăng nhập."
+    },
+    "separator": "Hoặc tiếp tục với",
+    "legal": "Khi tiếp tục, bạn đồng ý với <terms>Điều khoản dịch vụ</terms> và <privacy>Chính sách quyền riêng tư</privacy> của chúng tôi.",
+    "placeholders": {
+      "email": "name@example.com",
+      "password": "Nhập mật khẩu",
+      "newPassword": "Tạo mật khẩu",
+      "confirmPassword": "Nhập lại mật khẩu"
     }
   },
   "permissions": {
@@ -1614,5 +1620,10 @@
       "more": "Tùy chọn khác cho {{name}}",
       "markRead": "Đánh dấu là đã đọc"
     }
+  },
+  "legal": {
+    "updated": "Cập nhật lần cuối:",
+    "summary": "Tóm tắt",
+    "contents": "Mục lục"
   }
 }
