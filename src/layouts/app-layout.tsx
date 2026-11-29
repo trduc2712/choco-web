@@ -82,7 +82,16 @@ export function AppLayout() {
   // is not drawn around the redirect.
   if (isHome && isLoaded && !isSignedIn) return <Outlet />
 
-  if (isHome) return <HomeSkeleton />
+  if (isHome) {
+    return (
+      <MessagingProvider>
+        <NotificationsRealtime />
+        {isMessagingEnabled ? <MessagesRealtime /> : null}
+        <SuspensionBanner />
+        <HomeSkeleton />
+      </MessagingProvider>
+    )
+  }
 
   return (
     <MessagingProvider>

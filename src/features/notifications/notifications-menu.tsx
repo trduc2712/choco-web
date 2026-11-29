@@ -1,4 +1,4 @@
-import type { MouseEvent } from 'react'
+import type { MouseEvent, ReactElement } from 'react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -17,7 +17,12 @@ const PREVIEW_COUNT = 5
 
 // The header bell. It opens the latest notifications in a dropdown, and the
 // full page stays one link away.
-export function NotificationsMenu() {
+export function NotificationsMenu({
+  renderTrigger,
+}: {
+  // Replaces the bell, e.g. with a navigation row.
+  renderTrigger?: (unread: number) => ReactElement
+}) {
   const { t } = useTranslation()
   const [isOpen, setIsOpen] = useState(false)
   // The dropdown starts as a short preview; "See all" turns it into the full,
@@ -41,7 +46,7 @@ export function NotificationsMenu() {
       }}
       label={t('notifications.title')}
       placement="bottom-end"
-      trigger={<NotificationsBell unread={unread} />}
+      trigger={renderTrigger?.(unread) ?? <NotificationsBell unread={unread} />}
     >
       {/* Clicks only bubble up from links; keyboard follows via the link's own click. */}
       <div onClick={closeOnNavigate}>
