@@ -1201,12 +1201,6 @@
     "postsHidden": "You blocked @{{username}}, so their posts are hidden.",
     "actionBlocked": "You can't do this because of a block."
   },
-  "landing": {
-    "brand": "Choco",
-    "tagline": "Just a social media platform, nothing more.",
-    "signUp": "Sign up",
-    "signIn": "Sign in"
-  },
   "notFound": {
     "title": "Page not found",
     "description": "The page you're looking for doesn't exist or has been moved.",
@@ -1374,22 +1368,25 @@
       "username": "Username",
       "password": "Password",
       "newPassword": "New password",
-      "code": "Verification code"
+      "code": "Verification code",
+      "confirmPassword": "Confirm password"
     },
     "validation": {
       "required": "Enter your {{field}}.",
       "email": "Enter a valid email address.",
-      "code": "Enter the 6-digit code."
+      "code": "Enter the 6-digit code.",
+      "passwordMismatch": "Passwords don't match."
     },
     "or": "or",
     "continueWithGoogle": "Continue with Google",
     "signIn": {
-      "title": "Sign in to Choco",
-      "description": "Welcome back. Sign in to continue.",
-      "submit": "Sign in",
-      "forgotPassword": "Forgot password?",
+      "title": "Welcome back",
+      "description": "Login with your Google account",
+      "submit": "Login",
+      "forgotPassword": "Forgot your password?",
       "noAccount": "Don't have an account?",
-      "signUp": "Sign up"
+      "signUp": "Sign up",
+      "google": "Login with Google"
     },
     "verify": {
       "emailTitle": "Verify your email address",
@@ -1419,10 +1416,12 @@
     },
     "signUp": {
       "title": "Create your account",
-      "description": "Join Choco in a few seconds.",
+      "description": "Enter your email below to create your account",
       "submit": "Create account",
       "hasAccount": "Already have an account?",
-      "signIn": "Sign in"
+      "signIn": "Sign in",
+      "google": "Sign up with Google",
+      "passwordHint": "Must be at least 8 characters long."
     },
     "continueSignUp": {
       "title": "Finish signing up",
@@ -1466,6 +1465,14 @@
       "accountLocked": "This account is locked for now. Try again later.",
       "secondFactorUnsupported": "This account needs a sign-in step we don't support yet.",
       "alreadySignedIn": "You're already signed in."
+    },
+    "separator": "Or continue with",
+    "legal": "By clicking continue, you agree to our <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>.",
+    "placeholders": {
+      "email": "name@example.com",
+      "password": "Enter your password",
+      "newPassword": "Create a password",
+      "confirmPassword": "Repeat password"
     }
   },
   "permissions": {
@@ -1613,5 +1620,10 @@
       "more": "More options for {{name}}",
       "markRead": "Mark as read"
     }
+  },
+  "legal": {
+    "updated": "Last updated:",
+    "summary": "In short",
+    "contents": "Contents"
   }
 }

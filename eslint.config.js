@@ -93,9 +93,12 @@ export default defineConfig([
   },
   ...featureBoundaries,
   {
-    files: ['src/components/index.tsx'],
+    files: ['src/components/ui/button.tsx'],
     rules: {
-      'react-refresh/only-export-components': 'off',
+      'react-refresh/only-export-components': [
+        'error',
+        { allowExportNames: ['buttonVariants'] },
+      ],
     },
   },
   prettier,

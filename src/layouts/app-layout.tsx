@@ -77,8 +77,8 @@ export function AppLayout() {
   const { pathname } = useLocation()
   const isHome = pathname === HOME_PATH
 
-  // A signed-out visitor at home gets the landing page on its own, with no app
-  // header around it.
+  // A signed-out visitor at home is on the way to sign in, so the app header
+  // is not drawn around the redirect.
   if (isHome && isLoaded && !isSignedIn) return <Outlet />
 
   return (

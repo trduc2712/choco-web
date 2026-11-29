@@ -55,6 +55,10 @@ async function fillAndSubmit() {
     screen.getByLabelText(startingWith(i18n.t('auth.fields.password'))),
     'a much longer password',
   )
+  await userEvent.type(
+    screen.getByLabelText(i18n.t('auth.fields.confirmPassword')),
+    'a much longer password',
+  )
   await userEvent.click(
     screen.getByRole('button', { name: i18n.t('auth.signUp.submit') }),
   )
@@ -140,7 +144,7 @@ test('starts a Google sign-up that returns to the callback page', async () => {
   renderSignUp()
 
   await userEvent.click(
-    screen.getByRole('button', { name: i18n.t('auth.continueWithGoogle') }),
+    screen.getByRole('button', { name: i18n.t('auth.signUp.google') }),
   )
 
   expect(signUp.sso).toHaveBeenCalledWith({
@@ -153,7 +157,7 @@ test('starts a Google sign-up that returns to the callback page', async () => {
 test('allows retrying Google sign-up after returning with browser Back', async () => {
   renderSignUp()
   const button = screen.getByRole('button', {
-    name: i18n.t('auth.continueWithGoogle'),
+    name: i18n.t('auth.signUp.google'),
   })
 
   await userEvent.click(button)

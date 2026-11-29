@@ -7,6 +7,16 @@ import { Link as RouterLink } from 'react-router'
 import { useNavigate } from 'react-router'
 import { z } from 'zod'
 
+import { Button } from '@/components/ui/button'
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldSeparator,
+} from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
 import {
   RESET_PASSWORD_PATH,
   SIGN_IN_VERIFY_PATH,
@@ -14,9 +24,8 @@ import {
   SSO_CALLBACK_PATH,
 } from '@/constants/routes'
 
-import { AuthCard } from './auth-card'
+import { AuthLayout } from './auth-layout'
 import { applyClerkError } from './clerk-errors'
-import { GoogleButton } from './google-button'
 import { withRedirect } from './redirect'
 import { getSignInNextStep } from './sign-in-next-step'
 import { useFinishAuth } from './use-finish-auth'
@@ -31,7 +40,6 @@ export function SignInScreen() {
   const navigate = useNavigate()
   const finishAuth = useFinishAuth()
   const redirectPath = useRedirectPath()
-  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState<string>()
   const [isRedirecting, setIsRedirecting] = useSsoRedirectState()
   const schema = useMemo(
@@ -107,84 +115,92 @@ export function SignInScreen() {
   }
 
   return (
-    <AuthCard
+    <AuthLayout
       title={t('auth.signIn.title')}
       description={t('auth.signIn.description')}
       error={error}
-      footer={
-        <>
-          {t('auth.signIn.noAccount')}{' '}
-          <RouterLink to={withRedirect(SIGN_UP_PATH, redirectPath)}>
-            {t('auth.signIn.signUp')}
-          </RouterLink>
-        </>
-      }
     >
-      <GoogleButton
-        isLoading={isRedirecting}
-        onClick={() => void continueWithGoogle()}
-      />
-      <p>{t('auth.or')}</p>
       <form noValidate onSubmit={form.handleSubmit(submit)}>
-        <div>
-          <label htmlFor="sign-in-identifier">
-            {t('auth.fields.identifier')}
-          </label>
-          <input
-            id="sign-in-identifier"
-            {...form.register('identifier')}
-            autoComplete="username"
-            autoCapitalize="none"
-            spellCheck={false}
-            required
-            aria-invalid={errors.identifier ? true : undefined}
-            aria-describedby={
-              errors.identifier ? 'sign-in-identifier-error' : undefined
-            }
-          />
-          {errors.identifier && (
-            <p id="sign-in-identifier-error">{errors.identifier.message}</p>
-          )}
-        </div>
-        <div>
-          <label htmlFor="sign-in-password">{t('auth.fields.password')}</label>
-          <input
-            id="sign-in-password"
-            {...form.register('password')}
-            type={showPassword ? 'text' : 'password'}
-            autoComplete="current-password"
-            autoCapitalize="none"
-            spellCheck={false}
-            required
-            aria-invalid={errors.password ? true : undefined}
-            aria-describedby={
-              errors.password ? 'sign-in-password-error' : undefined
-            }
-          />
-          <button
-            type="button"
-            aria-pressed={showPassword}
-            onClick={() => setShowPassword((current) => !current)}
-          >
-            {t(showPassword ? 'passwordInput.hide' : 'passwordInput.show')}
-          </button>
-          {errors.password && (
-            <p id="sign-in-password-error">{errors.password.message}</p>
-          )}
-        </div>
-        <p>
-          <RouterLink to={withRedirect(RESET_PASSWORD_PATH, redirectPath)}>
-            {t('auth.signIn.forgotPassword')}
-          </RouterLink>
-        </p>
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          aria-busy={isSubmitting || undefined}
-        >
-          {t('auth.signIn.submit')}
-        </button>
+        <FieldGroup>
+          <Field>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={isSubmitting || isRedirecting}
+              aria-busy={isRedirecting || undefined}
+              onClick={() => void continueWithGoogle()}
+            >
+              {t('auth.signIn.google')}
+            </Button>
+          </Field>
+          <FieldSeparator className="*:data-[slot=field-separator-content]:bg-card">
+            {t('auth.separator')}
+          </FieldSeparator>
+          <Field>
+            <FieldLabel htmlFor="email">{t('auth.fields.email')}</FieldLabel>
+            <Input
+              id="email"
+              type="email"
+              placeholder={t('auth.placeholders.email')}
+              autoComplete="username"
+              autoCapitalize="none"
+              spellCheck={false}
+              required
+              {...form.register('identifier')}
+              aria-invalid={!!errors.identifier}
+              aria-describedby={errors.identifier ? 'email-error' : undefined}
+            />
+            {errors.identifier && (
+              <FieldError id="email-error">
+                {errors.identifier.message}
+              </FieldError>
+            )}
+          </Field>
+          <Field>
+            <div className="flex items-center">
+              <FieldLabel htmlFor="password">
+                {t('auth.fields.password')}
+              </FieldLabel>
+              <RouterLink
+                className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
+                to={withRedirect(RESET_PASSWORD_PATH, redirectPath)}
+              >
+                {t('auth.signIn.forgotPassword')}
+              </RouterLink>
+            </div>
+            <Input
+              id="password"
+              type="password"
+              placeholder={t('auth.placeholders.password')}
+              autoComplete="current-password"
+              required
+              {...form.register('password')}
+              aria-invalid={!!errors.password}
+              aria-describedby={errors.password ? 'password-error' : undefined}
+            />
+            {errors.password && (
+              <FieldError id="password-error">
+                {errors.password.message}
+              </FieldError>
+            )}
+          </Field>
+          <Field>
+            <Button
+              type="submit"
+              disabled={isSubmitting || isRedirecting}
+              aria-busy={isSubmitting || undefined}
+            >
+              {t('auth.signIn.submit')}
+            </Button>
+            <FieldDescription className="text-center">
+              {t('auth.signIn.noAccount')}{' '}
+              <RouterLink to={withRedirect(SIGN_UP_PATH, redirectPath)}>
+                {t('auth.signIn.signUp')}
+              </RouterLink>
+            </FieldDescription>
+          </Field>
+        </FieldGroup>
       </form>
-    </AuthCard>
+    </AuthLayout>
   )
 }

@@ -1,8 +1,7 @@
 import type { ClipboardEvent, KeyboardEvent } from 'react'
-import { useRef } from 'react'
+import { useId, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Fieldset } from '@/components/fieldset/fieldset'
 import { useControllableState } from '@/hooks/use-controllable-state'
 
 export type PinInputType = 'numeric' | 'alphanumeric'
@@ -42,6 +41,12 @@ export function PinInput({
   className,
 }: PinInputProps) {
   const { t } = useTranslation()
+  const id = useId()
+  const labelId = `${id}-label`
+  const hintId = `${id}-hint`
+  const errorId = `${id}-error`
+  const describedBy =
+    [hint && hintId, error && errorId].filter(Boolean).join(' ') || undefined
   const inputRefs = useRef<(HTMLInputElement | null)[]>([])
   const [value, setValue] = useControllableState({
     value: valueProp,
@@ -103,13 +108,15 @@ export function PinInput({
   }
 
   return (
-    <Fieldset
-      legend={label}
-      hint={hint}
-      error={error}
-      isDisabled={isDisabled}
+    <div
+      role="group"
+      aria-labelledby={labelId}
+      aria-describedby={describedBy}
+      aria-invalid={error ? true : undefined}
       className={className}
     >
+      <div id={labelId}>{label}</div>
+      {hint && <p id={hintId}>{hint}</p>}
       <div>
         {characters.map((character, index) => (
           <input
@@ -128,6 +135,7 @@ export function PinInput({
               count: length,
             })}
             aria-invalid={error ? true : undefined}
+            disabled={isDisabled}
             onFocus={(event) => event.target.select()}
             onChange={(event) => fill(index, event.target.value.slice(-length))}
             onKeyDown={(event) => handleKeyDown(index, event)}
@@ -135,6 +143,12 @@ export function PinInput({
           />
         ))}
       </div>
-    </Fieldset>
+      {error && (
+        <p id={errorId}>
+          <span aria-hidden="true">!</span>
+          {error}
+        </p>
+      )}
+    </div>
   )
 }

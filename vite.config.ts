@@ -2,6 +2,7 @@ import { execSync } from 'node:child_process'
 import { basename } from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 
+import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { loadEnv } from 'vite'
 import { defineConfig } from 'vitest/config'
@@ -66,7 +67,7 @@ export default defineConfig(({ mode }) => {
           }
         : undefined,
     },
-    plugins: [react()],
+    plugins: [react(), tailwindcss()],
     define: {
       __APP_VERSION__: JSON.stringify(readAppVersion()),
     },

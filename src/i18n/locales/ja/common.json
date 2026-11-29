@@ -1201,12 +1201,6 @@
     "postsHidden": "@{{username}}さんをブロックしているため、投稿は表示されません。",
     "actionBlocked": "ブロックが設定されているため、この操作はできません。"
   },
-  "landing": {
-    "brand": "Choco",
-    "tagline": "ただのソーシャルメディア。それだけ。",
-    "signUp": "新規登録",
-    "signIn": "ログイン"
-  },
   "notFound": {
     "title": "ページが見つかりません",
     "description": "お探しのページは存在しないか、移動されました。",
@@ -1374,22 +1368,25 @@
       "username": "ユーザー名",
       "password": "パスワード",
       "newPassword": "新しいパスワード",
-      "code": "確認コード"
+      "code": "確認コード",
+      "confirmPassword": "パスワード（確認）"
     },
     "validation": {
       "required": "{{field}}を入力してください。",
       "email": "有効なメールアドレスを入力してください。",
-      "code": "6桁のコードを入力してください。"
+      "code": "6桁のコードを入力してください。",
+      "passwordMismatch": "パスワードが一致しません。"
     },
     "or": "または",
     "continueWithGoogle": "Google で続ける",
     "signIn": {
-      "title": "Choco にサインイン",
-      "description": "おかえりなさい。サインインして続けましょう。",
+      "title": "おかえりなさい",
+      "description": "Google のアカウントでログインしてください。",
       "submit": "サインイン",
       "forgotPassword": "パスワードをお忘れですか？",
       "noAccount": "アカウントをお持ちでないですか？",
-      "signUp": "新規登録"
+      "signUp": "新規登録",
+      "google": "Google でログイン"
     },
     "verify": {
       "emailTitle": "メールアドレスを確認",
@@ -1419,10 +1416,12 @@
     },
     "signUp": {
       "title": "アカウントを作成",
-      "description": "数秒で Choco に参加できます。",
+      "description": "メールアドレスを入力してアカウントを作成してください。",
       "submit": "アカウントを作成",
       "hasAccount": "すでにアカウントをお持ちですか？",
-      "signIn": "サインイン"
+      "signIn": "サインイン",
+      "google": "Google で登録",
+      "passwordHint": "8 文字以上で入力してください。"
     },
     "continueSignUp": {
       "title": "登録を完了する",
@@ -1466,6 +1465,14 @@
       "accountLocked": "このアカウントは現在ロックされています。後でもう一度お試しください。",
       "secondFactorUnsupported": "このアカウントには、まだ対応していないサインイン手順が必要です。",
       "alreadySignedIn": "すでにサインインしています。"
+    },
+    "separator": "または以下の方法で続ける",
+    "legal": "続行すると、<terms>利用規約</terms>と<privacy>プライバシーポリシー</privacy>に同意したことになります。",
+    "placeholders": {
+      "email": "name@example.com",
+      "password": "パスワードを入力",
+      "newPassword": "パスワードを作成",
+      "confirmPassword": "パスワードを再入力"
     }
   },
   "permissions": {
@@ -1613,5 +1620,10 @@
       "more": "{{name}}さんのその他のオプション",
       "markRead": "既読にする"
     }
+  },
+  "legal": {
+    "updated": "最終更新日：",
+    "summary": "概要",
+    "contents": "目次"
   }
 }
