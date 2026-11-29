@@ -1,9 +1,15 @@
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
+
+import { HOME_PATH } from '@/constants/routes'
+
+import { HomeAccount } from './home-account'
+import { HomeNav } from './home-nav'
 
 const POSTS = [1, 2, 3, 4, 5, 6]
 
-// The home page while only its layout is decided: a copy of the approved
-// mockup, with a labelled box wherever content will go.
+// The home page while it is built piece by piece: the approved layout, with a
+// labelled box wherever content is still to come.
 export function HomeSkeleton() {
   const { t } = useTranslation()
 
@@ -11,16 +17,12 @@ export function HomeSkeleton() {
     <div className="home-skeleton">
       <div className="layout">
         <aside className="left">
-          <div className="slot">{t('homeSkeleton.logo')}</div>
-          <div className="slot grow">
-            <span className="wide-only">{t('homeSkeleton.navigation')}</span>
-          </div>
-          <div className="slot">
-            {t('homeSkeleton.accountShort')}
-            <span className="wide-only">
-              &nbsp;· {t('homeSkeleton.account')}
-            </span>
-          </div>
+          <Link to={HOME_PATH} className="logo" aria-label="Choco">
+            <span className="max-xl:hidden">Choco</span>
+            <span className="xl:hidden">C</span>
+          </Link>
+          <HomeNav />
+          <HomeAccount />
         </aside>
 
         <main className="center">

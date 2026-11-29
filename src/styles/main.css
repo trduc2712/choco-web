@@ -89,7 +89,8 @@ dialog {
   text-decoration: underline;
 }
 
-[role='menu'],
+/* shadcn parts carry data-slot and bring their own styles. */
+[role='menu']:not([data-slot]),
 [role='dialog']:not(dialog),
 [role='tooltip'],
 [role='listbox'] {
@@ -102,8 +103,8 @@ dialog {
   z-index: 1;
 }
 
-[role='menuitem'],
-[role='menuitemradio'],
+[role='menuitem']:not([data-slot]),
+[role='menuitemradio']:not([data-slot]),
 .field-label {
   display: block;
 }
@@ -273,6 +274,22 @@ pre {
 }
 
 /* The home page layout, copied from the approved mockup. */
+/* Latin Modern is the Computer Modern with Vietnamese (GUST Font License). */
+@font-face {
+  font-family: 'Latin Modern';
+  font-weight: bold;
+  src: url('../assets/fonts/LM-bold.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* In a layer, so utility classes on the real content can override it. */
+@layer base {
+  .home-skeleton * {
+    box-sizing: border-box;
+    margin: 0;
+  }
+}
+
 body:has(.home-skeleton) {
   margin: 0;
 }
@@ -280,9 +297,15 @@ body:has(.home-skeleton) {
 .home-skeleton {
   font-size: 14px;
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
+  .logo {
+    align-self: flex-start;
+    padding: 0 8px;
+    color: inherit;
+    font-family: 'Latin Modern', serif;
+    font-size: 26px;
+    font-weight: bold;
+    line-height: 32px;
+    text-decoration: none;
   }
 
   .layout {
@@ -359,6 +382,11 @@ body:has(.home-skeleton) {
 
     .left {
       padding: 8px;
+    }
+
+    .logo {
+      align-self: center;
+      padding: 0;
     }
 
     .wide-only {

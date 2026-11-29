@@ -42,10 +42,6 @@
     "markAllError": "Couldn't mark all notifications as read."
   },
   "homeSkeleton": {
-    "logo": "Logo",
-    "navigation": "Navigation",
-    "accountShort": "Me",
-    "account": "Account",
     "tabs": "Tabs",
     "composer": "Composer",
     "post": "Post",
