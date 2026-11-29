@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils'
 
 // The rows are full width with their label, and square icons below 1280px.
 const ITEM =
-  'relative w-full justify-start gap-3 px-2 text-sm font-normal no-underline! max-xl:w-10 max-xl:justify-center max-xl:px-0'
+  'relative w-full justify-start gap-3 px-2 text-sm font-normal no-underline! max-xl:size-10 max-xl:justify-center max-xl:px-0'
 
 function itemClass(isCurrent = false) {
   return cn(
@@ -116,7 +116,7 @@ export function HomeNav() {
   return (
     <nav
       aria-label={t('layout.primaryNav')}
-      className="flex flex-1 flex-col gap-0.5 max-xl:items-center"
+      className="flex flex-1 flex-col gap-0.5 max-xl:items-center max-md:flex-row max-md:justify-around"
     >
       <Link
         data-slot="button"
