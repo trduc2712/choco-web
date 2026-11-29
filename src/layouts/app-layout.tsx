@@ -19,7 +19,6 @@ import {
 } from '@/constants/routes'
 import { AccountDropdown } from '@/features/auth/account-dropdown'
 import { SuspensionBanner } from '@/features/current-user'
-import { FeedTabs } from '@/features/feed'
 import {
   isMessagingEnabled,
   MessagesMenu,
@@ -31,6 +30,8 @@ import {
   NotificationsRealtime,
 } from '@/features/notifications'
 import { UserSearchBox } from '@/features/user-search'
+
+import { HomeSkeleton } from './home-skeleton'
 
 const MAIN_ID = 'main-content'
 const PostDetailDialog = lazy(() =>
@@ -81,6 +82,8 @@ export function AppLayout() {
   // is not drawn around the redirect.
   if (isHome && isLoaded && !isSignedIn) return <Outlet />
 
+  if (isHome) return <HomeSkeleton />
+
   return (
     <MessagingProvider>
       <SkipLink targetId={MAIN_ID} />
@@ -92,7 +95,6 @@ export function AppLayout() {
           {t('layout.home')}
         </NavLink>
         {user && <UserSearchBox />}
-        {(user || !isLoaded) && isHome && <FeedTabs />}
         {user && (
           <>
             {isMessagingEnabled && <MessagesMenu />}

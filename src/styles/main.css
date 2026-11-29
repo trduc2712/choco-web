@@ -271,3 +271,137 @@ pre {
     outline-offset: 2px;
   }
 }
+
+/* The home page layout, copied from the approved mockup. */
+body:has(.home-skeleton) {
+  margin: 0;
+}
+
+.home-skeleton {
+  font-size: 14px;
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 325px minmax(0, 600px) 325px;
+    justify-content: center;
+  }
+
+  .left,
+  .right {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .center {
+    min-width: 0;
+    min-height: 100vh;
+    border-inline: 1px solid var(--border);
+  }
+
+  .tabs {
+    position: sticky;
+    top: 0;
+    background: var(--background);
+  }
+
+  .row {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .bottom-nav {
+    display: none;
+  }
+
+  .slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    min-height: 32px;
+    border: 1px dashed #ccc;
+    border-radius: 10px;
+    background: var(--muted);
+    color: var(--muted-foreground);
+    font-size: 12px;
+  }
+
+  .post {
+    height: 112px;
+  }
+
+  .block {
+    height: 192px;
+  }
+
+  .grow {
+    flex: 1;
+  }
+
+  .full {
+    height: 100%;
+  }
+
+  @media (max-width: 1279px) {
+    .layout {
+      grid-template-columns: 56px minmax(0, 600px) 340px;
+    }
+
+    .left {
+      padding: 8px;
+    }
+
+    .wide-only {
+      display: none;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .layout {
+      grid-template-columns: 56px minmax(0, 1fr);
+    }
+
+    .right {
+      display: none;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .left {
+      display: none;
+    }
+
+    .center {
+      border: 0;
+      padding-bottom: 56px;
+    }
+
+    .bottom-nav {
+      display: block;
+      position: fixed;
+      inset: auto 0 0 0;
+      height: 56px;
+      padding: 8px;
+      background: var(--background);
+      border-top: 1px solid var(--border);
+    }
+  }
+}
+
+.dark .home-skeleton .slot {
+  border-color: oklch(1 0 0 / 25%);
+}
