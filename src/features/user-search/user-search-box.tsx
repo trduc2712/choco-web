@@ -1,43 +1,106 @@
-import {
-  type KeyboardEvent,
-  useCallback,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from 'react'
+import { Search, UserSearch, X } from 'lucide-react'
+import { useCallback, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 
+import { Highlight } from '@/components/highlight/highlight'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { Button } from '@/components/ui/button'
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from '@/components/ui/combobox'
+import { InputGroupAddon, InputGroupButton } from '@/components/ui/input-group'
+import { Skeleton } from '@/components/ui/skeleton'
 import { userProfilePath } from '@/constants/routes'
 import { useInfiniteScroll } from '@/hooks/use-infinite-scroll'
 import { getAvatarUrl } from '@/lib/avatar-url'
 
 import { useDebouncedQuery } from './use-debounced-query'
-import { UserOptionSkeletons } from './user-row-skeletons'
+import type { UserSearchItem } from './user-search-api'
 import { isValidSearchQuery, useUserSearch } from './user-search-api'
-import { UserSearchIdentity } from './user-search-identity'
 
+function displayName(user: UserSearchItem) {
+  return user.displayName.trim() || user.username
+}
+
+// A suggestion row laid out like the account button: avatar, then the name
+// over the username. The typed words are marked: underlined in the bold name,
+// bold in the username. The space keeps the two apart in the option's
+// accessible name.
+function UserOption({ user, query }: { user: UserSearchItem; query: string }) {
+  const name = displayName(user)
+  const initials = name
+    .split(/\s+/)
+    // Words that start with a letter, so an emoji does not stand in.
+    .filter((word) => /^\p{L}/u.test(word))
+    .slice(-2)
+    // Array.from keeps an emoji or other astral character whole.
+    .map((word) => Array.from(word)[0])
+    .join('')
+    .toUpperCase()
+
+  return (
+    <>
+      <Avatar aria-hidden="true">
+        <AvatarImage src={getAvatarUrl(user.avatarUrl)} alt="" />
+        <AvatarFallback>{initials}</AvatarFallback>
+      </Avatar>
+      <span className="flex min-w-0 flex-1 flex-col [&_mark]:bg-transparent [&_mark]:text-foreground">
+        <bdi className="truncate text-sm font-bold [&_mark]:underline [&_mark]:underline-offset-2">
+          <Highlight text={name} query={query} />
+        </bdi>{' '}
+        <bdi className="truncate text-xs font-normal text-muted-foreground [&_mark]:font-bold">
+          @<Highlight text={user.username} query={query} />
+        </bdi>
+      </span>
+    </>
+  )
+}
+
+// Rows shaped like suggestions while the search runs.
+function OptionSkeletons() {
+  return (
+    <div aria-hidden="true" className="flex flex-col p-1">
+      {['w-28', 'w-36', 'w-24'].map((width) => (
+        <div key={width} className="flex items-center gap-2 px-2 py-1.5">
+          <Skeleton className="size-8 shrink-0 rounded-full" />
+          <div className="flex flex-col gap-1.5">
+            <Skeleton className={`h-3 ${width}`} />
+            <Skeleton className="h-2.5 w-20" />
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+// A line of muted text in the panel, such as the hint or an error.
+const NOTE = 'm-0 px-2 py-1.5 text-sm text-muted-foreground'
+
+// The people search: shadcn's Combobox over the search API. Picking a person
+// opens their profile; the list pages in as it scrolls.
 export function UserSearchBox() {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const listId = useId()
-  const errorId = useId()
-  const inputRef = useRef<HTMLInputElement>(null)
   const [value, setValue] = useState('')
   const [isOpen, setIsOpen] = useState(false)
-  const [activeIndex, setActiveIndex] = useState(-1)
+  // The panel lines up with the whole box, icon and buttons included.
+  const anchorRef = useRef<HTMLDivElement>(null)
   const q = value.trim()
   const isValid = isValidSearchQuery(q)
   const isInvalid = q !== '' && !isValid
   const showSuggestions = isOpen && isValid
   const { isDebouncing, resetDebounce } = useDebouncedQuery(q, showSuggestions)
-  // The panel lists the first page of the people search and loads the next
-  // pages as it scrolls, so it is the same list as the results page.
   const suggestions = useUserSearch(isDebouncing ? '' : q, showSuggestions)
-  const matches = isDebouncing
-    ? []
-    : (suggestions.data?.pages.flatMap((page) => page.items) ?? [])
+  const matches =
+    showSuggestions && !isDebouncing
+      ? (suggestions.data?.pages.flatMap((page) => page.items) ?? [])
+      : []
   const { fetchNextPage } = suggestions
   const loadMore = useCallback(
     () => void fetchNextPage({ cancelRefetch: false }),
@@ -49,69 +112,22 @@ export function UserSearchBox() {
     isPaused: suggestions.isFetchNextPageError,
     onLoadMore: loadMore,
   })
-  const options = showSuggestions ? matches : []
-  const activeOption = options[activeIndex]
-  const activeId = activeOption ? `${listId}-${activeIndex}` : undefined
 
-  useEffect(() => {
-    if (activeId)
-      document.getElementById(activeId)?.scrollIntoView?.({ block: 'nearest' })
-  }, [activeId])
-
-  function closeSuggestions() {
+  function openProfile(username: string, skipHeadingFocus: boolean) {
     setIsOpen(false)
-    setActiveIndex(-1)
-  }
-
-  function openProfile(username: string, skipHeadingFocus = false) {
-    closeSuggestions()
     setValue('')
     void navigate(userProfilePath(username), { state: { skipHeadingFocus } })
   }
 
-  function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    if (
-      event.nativeEvent.isComposing ||
-      event.altKey ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey
-    )
-      return
-    if (event.key === 'Escape' && isOpen) {
-      event.preventDefault()
-      closeSuggestions()
-    } else if (event.key === 'Enter' && activeOption) {
-      event.preventDefault()
-      openProfile(activeOption.username)
-    } else if (
-      (event.key === 'ArrowDown' || event.key === 'ArrowUp') &&
-      isValid &&
-      (!isOpen || options.length > 0)
-    ) {
-      event.preventDefault()
-      setIsOpen(true)
-      if (event.key === 'ArrowDown') {
-        setActiveIndex(
-          Math.min(activeIndex + 1, Math.max(matches.length - 1, 0)),
-        )
-      } else {
-        setActiveIndex(
-          activeOption ? Math.max(activeIndex - 1, 0) : matches.length - 1,
-        )
-      }
-    }
-  }
-
   const isLoading = isDebouncing || suggestions.isPending
-  const isEmpty = !isLoading && !suggestions.isError && options.length === 0
+  const isEmpty = !isLoading && !suggestions.isError && matches.length === 0
   const emptyHint = t('userSearch.noSuggestionsHint')
   const message = isLoading
     ? t('userSearch.loadingSuggestions')
     : suggestions.isError
       ? t('userSearch.suggestionsError')
       : t('userSearch.noSuggestions')
-  const announcement = options.length
+  const announcement = matches.length
     ? t('userSearch.suggestionsAvailable')
     : isEmpty
       ? `${message} ${emptyHint}`
@@ -119,7 +135,6 @@ export function UserSearchBox() {
 
   return (
     <form
-      data-open={isOpen || undefined}
       role="search"
       aria-label={t('userSearch.label')}
       onSubmit={(event) => {
@@ -128,155 +143,141 @@ export function UserSearchBox() {
         if (isValid) resetDebounce()
       }}
     >
-      <div>
-        <div>
-          {isOpen ? (
-            <button
-              type="button"
-              aria-label={t('postDetail.back')}
-              // Keeps focus in the input until the click closes the panel.
-              onMouseDown={(event) => event.preventDefault()}
-              onClick={() => {
-                closeSuggestions()
-                inputRef.current?.blur()
-              }}
-            >
-              {t('postDetail.back')}
-            </button>
-          ) : null}
-          <div data-invalid={isInvalid || undefined}>
-            <span aria-hidden="true">⚲</span>
-            <input
-              ref={inputRef}
-              type="search"
-              name="q"
-              role="combobox"
-              aria-label={t('userSearch.label')}
-              placeholder={t('userSearch.placeholder')}
-              autoComplete="off"
-              autoCapitalize="none"
-              spellCheck={false}
-              enterKeyHint="search"
-              value={value}
-              aria-invalid={isInvalid || undefined}
-              aria-errormessage={isInvalid ? errorId : undefined}
-              aria-autocomplete="list"
-              aria-expanded={options.length > 0}
-              aria-controls={options.length > 0 ? listId : undefined}
-              aria-activedescendant={activeId}
-              onChange={(event) => {
-                setValue(event.target.value)
-                setIsOpen(true)
-                setActiveIndex(-1)
-              }}
-              onFocus={() => setIsOpen(true)}
-              onBlur={closeSuggestions}
-              onKeyDown={handleKeyDown}
-            />
+      <Combobox<UserSearchItem>
+        items={matches}
+        // The API already matched the query.
+        filter={null}
+        itemToStringLabel={displayName}
+        value={null}
+        inputValue={value}
+        onInputValueChange={(next, details) => {
+          // Combobox empties the input when the panel closes without a pick
+          // ('input-clear') and fills in the picked name ('item-press'). The
+          // box keeps what was typed instead; the clear button empties it.
+          if (
+            details.reason !== 'item-press' &&
+            details.reason !== 'input-clear'
+          )
+            setValue(next)
+        }}
+        // An empty box shows no panel; it opens on the first letter.
+        open={isOpen && q !== ''}
+        onOpenChange={setIsOpen}
+        onValueChange={(user, details) => {
+          // A pointer pick leaves focus where it was; a key pick moves it to
+          // the profile heading.
+          const event = details.event as MouseEvent | undefined
+          if (user) openProfile(user.username, (event?.detail ?? 0) > 0)
+        }}
+      >
+        <div ref={anchorRef}>
+          <ComboboxInput
+            showTrigger={false}
+            // Without preflight the input keeps the browser's font.
+            className="w-full font-sans"
+            name="q"
+            aria-label={t('userSearch.label')}
+            // The hint lives in the placeholder, since nothing opens until typing.
+            placeholder={t('userSearch.hint')}
+            autoComplete="off"
+            autoCapitalize="none"
+            spellCheck={false}
+            enterKeyHint="search"
+            aria-invalid={isInvalid || undefined}
+            onFocus={() => setIsOpen(true)}
+          >
+            <InputGroupAddon>
+              <Search aria-hidden="true" />
+            </InputGroupAddon>
             {value ? (
-              <button
-                type="button"
-                aria-label={t('searchInput.clear')}
-                // Keeps focus in the input so the dropdown does not flicker shut.
-                onMouseDown={(event) => event.preventDefault()}
-                onClick={() => {
-                  setValue('')
-                  resetDebounce()
-                  inputRef.current?.focus()
-                  closeSuggestions()
-                }}
-              >
-                <span aria-hidden="true">×</span>
-              </button>
+              <InputGroupAddon align="inline-end">
+                <InputGroupButton
+                  variant="ghost"
+                  size="icon-xs"
+                  // Without preflight a button keeps the browser's grey fill.
+                  className="cursor-pointer bg-transparent"
+                  aria-label={t('searchInput.clear')}
+                  onClick={() => {
+                    setValue('')
+                    resetDebounce()
+                    // Back to the input, ready for a new search.
+                    anchorRef.current
+                      ?.querySelector<HTMLInputElement>('[role=combobox]')
+                      ?.focus()
+                  }}
+                >
+                  <X aria-hidden="true" />
+                </InputGroupButton>
+              </InputGroupAddon>
             ) : null}
-          </div>
+          </ComboboxInput>
         </div>
         {isInvalid ? (
-          <div id={errorId} role="alert">
+          <p role="alert" className="m-0 mt-1 text-xs text-destructive">
             {t('userSearch.invalid')}
-          </div>
+          </p>
         ) : null}
-        {isOpen ? (
-          <div>
-            {!isValid ? (
-              <div>
-                <span aria-hidden="true">⚲</span>
-                <p>{t('userSearch.hint')}</p>
-              </div>
-            ) : options.length > 0 ? (
-              <>
-                <ul
-                  id={listId}
-                  role="listbox"
-                  aria-label={t('userSearch.suggestions')}
-                >
-                  {options.map((user, index) => (
-                    <li
-                      key={user.username}
-                      id={`${listId}-${index}`}
-                      role="option"
-                      aria-selected={index === activeIndex}
-                      onMouseDown={(event) => event.preventDefault()}
-                      onClick={(event) =>
-                        openProfile(user.username, event.detail > 0)
-                      }
-                    >
-                      <UserSearchIdentity
-                        user={user}
-                        avatarUrl={getAvatarUrl(user.avatarUrl)}
-                      />
-                    </li>
-                  ))}
-                </ul>
-                {suggestions.hasNextPage ? (
-                  <div
-                    ref={sentinelRef}
-                    className={
-                      isAutomatic && !suggestions.isFetchNextPageError
-                        ? undefined
-                        : 'user-search-more'
-                    }
-                  >
-                    {isAutomatic && !suggestions.isFetchNextPageError ? (
-                      suggestions.isFetchingNextPage ? (
-                        <UserOptionSkeletons />
-                      ) : null
-                    ) : (
-                      <button
-                        type="button"
-                        aria-busy={suggestions.isFetchingNextPage || undefined}
-                        disabled={suggestions.isFetchingNextPage}
-                        onMouseDown={(event) => event.preventDefault()}
-                        onClick={loadMore}
-                      >
-                        {t(
-                          suggestions.isFetchNextPageError
-                            ? 'common.retry'
-                            : 'userSearch.loadMore',
-                        )}
-                      </button>
-                    )}
-                  </div>
-                ) : null}
-              </>
-            ) : isEmpty ? (
-              <div aria-hidden="true">
-                <p>{message}</p>
-                <p>{emptyHint}</p>
-              </div>
-            ) : isLoading ? (
-              <UserOptionSkeletons />
-            ) : (
-              <div aria-hidden="true">
-                <p>{message}</p>
-              </div>
+        <ComboboxContent anchor={anchorRef}>
+          {!isValid ? (
+            <div className="flex items-center gap-2 px-2 py-1.5 text-sm text-muted-foreground">
+              <Search aria-hidden="true" className="size-4 shrink-0" />
+              <p className="m-0">{t('userSearch.hint')}</p>
+            </div>
+          ) : isLoading ? (
+            <OptionSkeletons />
+          ) : suggestions.isError && matches.length === 0 ? (
+            <p className={NOTE} aria-hidden="true">
+              {message}
+            </p>
+          ) : (
+            <ComboboxEmpty className="flex-col items-center gap-1 px-4 py-6">
+              <UserSearch aria-hidden="true" className="mb-1 size-5" />
+              <span className="font-medium text-foreground">
+                {t('userSearch.empty', { query: q })}
+              </span>
+              <span>{emptyHint}</span>
+            </ComboboxEmpty>
+          )}
+          <ComboboxList aria-label={t('userSearch.suggestions')}>
+            {(user: UserSearchItem) => (
+              <ComboboxItem
+                key={user.username}
+                value={user}
+                className="cursor-pointer px-2 py-1.5"
+              >
+                <UserOption user={user} query={q} />
+              </ComboboxItem>
             )}
-          </div>
-        ) : null}
-        <span className="visually-hidden" role="status">
-          {showSuggestions && !isDebouncing ? announcement : null}
-        </span>
-      </div>
+          </ComboboxList>
+          {matches.length > 0 && suggestions.hasNextPage ? (
+            <div ref={sentinelRef} className="px-1 pb-1">
+              {isAutomatic && !suggestions.isFetchNextPageError ? (
+                suggestions.isFetchingNextPage ? (
+                  <OptionSkeletons />
+                ) : null
+              ) : (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="w-full cursor-pointer bg-transparent font-sans"
+                  aria-busy={suggestions.isFetchingNextPage || undefined}
+                  disabled={suggestions.isFetchingNextPage}
+                  onClick={loadMore}
+                >
+                  {t(
+                    suggestions.isFetchNextPageError
+                      ? 'common.retry'
+                      : 'userSearch.loadMore',
+                  )}
+                </Button>
+              )}
+            </div>
+          ) : null}
+        </ComboboxContent>
+      </Combobox>
+      <span className="visually-hidden" role="status">
+        {showSuggestions && !isDebouncing ? announcement : null}
+      </span>
     </form>
   )
 }

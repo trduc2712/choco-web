@@ -81,19 +81,20 @@ dialog {
   white-space: nowrap;
 }
 
-[role='radio'][aria-checked='true'],
-[aria-current='page'],
-[aria-selected='true'],
-[aria-pressed='true'] {
+/* shadcn parts carry data-slot and mark their own selected state. */
+[role='radio'][aria-checked='true']:not([data-slot]),
+[aria-current='page']:not([data-slot]),
+[aria-selected='true']:not([data-slot]),
+[aria-pressed='true']:not([data-slot]) {
   font-weight: bold;
   text-decoration: underline;
 }
 
 /* shadcn parts carry data-slot and bring their own styles. */
 [role='menu']:not([data-slot]),
-[role='dialog']:not(dialog),
-[role='tooltip'],
-[role='listbox'] {
+[role='dialog']:not(dialog, [data-slot]),
+[role='tooltip']:not([data-slot]),
+[role='listbox']:not([data-slot]) {
   background: Canvas;
   color: CanvasText;
   border: 1px solid;
@@ -279,6 +280,13 @@ pre {
   font-family: 'Latin Modern';
   font-weight: bold;
   src: url('../assets/fonts/LM-bold.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Latin Modern';
+  font-weight: normal;
+  src: url('../assets/fonts/LM-regular.woff2') format('woff2');
   font-display: swap;
 }
 

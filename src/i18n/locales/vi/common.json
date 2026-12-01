@@ -42,13 +42,15 @@
     "markAllError": "Không thể đánh dấu tất cả thông báo đã đọc."
   },
   "homeSkeleton": {
-    "tabs": "Tab",
-    "composer": "Ô soạn bài",
     "post": "Bài viết",
-    "search": "Tìm kiếm",
     "suggestions": "Gợi ý theo dõi",
-    "recentMessages": "Tin nhắn gần đây",
-    "footer": "Link chân trang"
+    "recentMessages": "Tin nhắn gần đây"
+  },
+  "homeFooter": {
+    "terms": "Điều khoản",
+    "privacy": "Quyền riêng tư",
+    "cookies": "Cookie",
+    "copyright": "© {{year}} Choco"
   },
   "layout": {
     "home": "Trang chủ",
@@ -117,7 +119,17 @@
     "tooLong": "Nhập tối đa {{limit}} ký tự.",
     "post": "Đăng",
     "publishError": "Không thể đăng bài. Hãy thử lại.",
-    "preview": "Xem trước bài viết"
+    "preview": "Xem trước bài viết",
+    "suspended": "Bạn không thể đăng bài khi tài khoản đang bị đình chỉ.",
+    "addPhoto": "Thêm ảnh",
+    "addEmoji": "Emoji",
+    "writePlaceholder": "Viết gì đó…",
+    "discard": "Bỏ nháp",
+    "publish": "Đăng",
+    "publishing": "Đang đăng…",
+    "emojiSearch": "Tìm emoji…",
+    "emojiLoading": "Đang tải emoji…",
+    "emojiEmpty": "Không tìm thấy emoji"
   },
   "posts": {
     "editPost": "Sửa bài viết",
