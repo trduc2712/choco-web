@@ -1,4 +1,6 @@
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useLocation } from 'react-router'
 
 import { type Language, toLanguage } from '@/i18n/languages'
 
@@ -12,11 +14,18 @@ const DOCUMENTS: Record<Language, LegalDocuments> = { en, ja, vi }
 /** A legal page (terms or privacy) in the reader's language. */
 export function LegalDocumentView({ kind }: { kind: LegalDocumentKind }) {
   const { t, i18n } = useTranslation()
+  const { hash } = useLocation()
   const language = toLanguage(i18n.resolvedLanguage)
   const document = DOCUMENTS[language][kind]
   const updated = new Intl.DateTimeFormat(language, {
     dateStyle: 'long',
   }).format(new Date(`${document.updated}T00:00:00`))
+
+  // A link from another page, such as /privacy#storage, opens at its section.
+  useEffect(() => {
+    const id = decodeURIComponent(hash.slice(1))
+    if (id) window.document.getElementById(id)?.scrollIntoView()
+  }, [hash])
 
   return (
     <main>

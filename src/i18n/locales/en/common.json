@@ -42,13 +42,15 @@
     "markAllError": "Couldn't mark all notifications as read."
   },
   "homeSkeleton": {
-    "tabs": "Tabs",
-    "composer": "Composer",
     "post": "Post",
-    "search": "Search",
     "suggestions": "Who to follow",
-    "recentMessages": "Recent messages",
-    "footer": "Footer links"
+    "recentMessages": "Recent messages"
+  },
+  "homeFooter": {
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "cookies": "Cookies",
+    "copyright": "© {{year}} Choco"
   },
   "layout": {
     "home": "Home",
@@ -117,7 +119,17 @@
     "tooLong": "Use {{limit}} characters or fewer.",
     "post": "Post",
     "publishError": "Couldn't publish your post. Try again.",
-    "preview": "Post preview"
+    "preview": "Post preview",
+    "suspended": "You can't post while your account is suspended.",
+    "addPhoto": "Add a photo",
+    "addEmoji": "Emoji",
+    "writePlaceholder": "Write something…",
+    "discard": "Discard",
+    "publish": "Publish",
+    "publishing": "Publishing…",
+    "emojiSearch": "Search emoji…",
+    "emojiLoading": "Loading emoji…",
+    "emojiEmpty": "No emoji found"
   },
   "posts": {
     "editPost": "Edit post",

@@ -42,13 +42,15 @@
     "markAllError": "すべての通知を既読にできませんでした。"
   },
   "homeSkeleton": {
-    "tabs": "タブ",
-    "composer": "投稿欄",
     "post": "投稿",
-    "search": "検索",
     "suggestions": "おすすめユーザー",
-    "recentMessages": "最近のメッセージ",
-    "footer": "フッターリンク"
+    "recentMessages": "最近のメッセージ"
+  },
+  "homeFooter": {
+    "terms": "利用規約",
+    "privacy": "プライバシー",
+    "cookies": "Cookie",
+    "copyright": "© {{year}} Choco"
   },
   "layout": {
     "home": "ホーム",
@@ -117,7 +119,17 @@
     "tooLong": "{{limit}}文字以内で入力してください。",
     "post": "投稿する",
     "publishError": "投稿できませんでした。もう一度お試しください。",
-    "preview": "投稿プレビュー"
+    "preview": "投稿プレビュー",
+    "suspended": "アカウントが停止中のため投稿できません。",
+    "addPhoto": "写真を追加",
+    "addEmoji": "絵文字",
+    "writePlaceholder": "何か書く…",
+    "discard": "破棄",
+    "publish": "公開",
+    "publishing": "公開中…",
+    "emojiSearch": "絵文字を検索…",
+    "emojiLoading": "絵文字を読み込み中…",
+    "emojiEmpty": "絵文字が見つかりません"
   },
   "posts": {
     "editPost": "投稿を編集",
